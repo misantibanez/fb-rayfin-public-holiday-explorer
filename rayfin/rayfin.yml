@@ -1,0 +1,24 @@
+id: business-export-app
+name: Business-Export-App
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+    allowedRedirectUris:
+      - http://localhost:5173
+      - https://brief-smoke-0d44180212-centralus.webapp.fabricapps.net
+      - https://fair-grass-bdf6530780-centralus.webapp.fabricapps.net
+      - https://lithe-plum-d0e1e31063-centralus.webapp.fabricapps.net
+  data:
+    enabled: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+  functions:
+    enabled: false

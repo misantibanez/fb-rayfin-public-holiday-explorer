@@ -1,0 +1,7 @@
+activeProfile: default
+profiles:
+  default:
+    semanticModels:
+      holidaysModel:
+        workspaceId:
+        itemId:

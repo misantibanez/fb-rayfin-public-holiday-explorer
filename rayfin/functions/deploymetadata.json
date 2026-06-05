@@ -1,0 +1,43 @@
+{
+  "runtime": "TypeScript",
+  "functionsMetadata": [
+    {
+      "name": "chatWithAgent",
+      "scriptFile": "src\\function_app.ts",
+      "bindings": [
+        {
+          "name": "req",
+          "type": "httpTrigger",
+          "direction": "in",
+          "authLevel": "anonymous",
+          "methods": [
+            "post"
+          ],
+          "route": "chatWithAgent"
+        },
+        {
+          "name": "$return",
+          "type": "http",
+          "direction": "out"
+        }
+      ],
+      "fabricProperties": {
+        "fabricMetadataSchemaVersion": "1.0",
+        "fabricFunctionReturnType": "Promise<string>",
+        "fabricFunctionParameters": [
+          {
+            "name": "messages",
+            "dataType": "ChatMessage[]",
+            "hasDefaultValue": false
+          },
+          {
+            "name": "fabricConnection",
+            "dataType": "FabricItem",
+            "hasDefaultValue": false
+          }
+        ]
+      },
+      "functionCode": "udf.func(\r\n  'chatWithAgent',\r\n  async (messages: ChatMessage[], fabricConnection: FabricItem): Promise<string> => {\r\n    const token = fabricConnection.getAccessToken();\r\n\r\n    const response = await fetch(DATA_AGENT_URL, {\r\n      method: \"POST\",\r\n      headers: {\r\n        \"Content-Type\": \"application/json\",\r\n        Authorization: `Bearer ${token}`,\r\n      },\r\n      body: JSON.stringify({ messages }),\r\n    });\r\n\r\n    if (!response.ok) {\r\n      const errorBody = await response.text().catch(() => \"\");\r\n      throw new Error(`Data Agent API error ${response.status}: ${response.statusText}. ${errorBody}`);\r\n    }\r\n\r\n    const result = await response.json() as Record<string, unknown>;\r\n    const choices = result.choices as Array<{ message?: { content?: string } }> | undefined;\r\n    const content =\r\n      choices?.[0]?.message?.content ??\r\n      (result as { content?: string }).content ??\r\n      \"No response from Data Agent.\";\r\n\r\n    return content;\r\n  },\r\n  [new DataConnection(\"holidaysModel\", \"fabricConnection\")]\r\n)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "deployments": {
+    "<workspace-name>": {
+      "fabricItemId": "",
+      "fabricApiUrl": "",
+      "fabricWorkspaceId": "",
+      "fabricTenantId": "",
+      "publishableKey": "",
+      "hostingUrl": "",
+      "fabricDeepLink": "",
+      "deployedAt": ""
+    }
+  },
+  "active": ""
+}
