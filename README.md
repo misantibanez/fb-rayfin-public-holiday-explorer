@@ -96,13 +96,18 @@ This guide walks you through the entire data-to-app pipeline — from creating t
 
 ### Step 4 — Create the Rayfin App
 
-Run this command to register your app with Fabric:
+### Step 4 — Create the Fabric App
+
+1. In your Fabric workspace, click **+ New** → **Fabric App**
+2. Name it (e.g. `Business-Export-App`)
+3. Once created, open it — you'll see a **Getting Started** page with instructions
+4. Follow **Step 2** from that page — run this command in your terminal:
 
 ```bash
 npm create @microsoft/rayfin@latest -- "Your-App-Name" --workspace "your-workspace-name"
 ```
 
-This creates the app backend item in your Fabric workspace.
+This scaffolds the project locally and registers it with the Fabric App backend in your workspace.
 
 ---
 
